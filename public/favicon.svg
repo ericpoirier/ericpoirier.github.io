@@ -1,26 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" shape-rendering="crispEdges">
-
-  <!-- Letter E — 7 cols × 10 rows, pixel=7, 2-unit strokes, origin (5,5) -->
-  <!-- Top bar (rows 0-1): full width -->
-  <rect x="5"  y="5"  width="49" height="14" fill="#222"/>
-  <!-- Upper stem (rows 2-3): left 2 cols -->
-  <rect x="5"  y="19" width="14" height="14" fill="#222"/>
-  <!-- Mid bar (rows 4-5): 6 cols -->
-  <rect x="5"  y="33" width="42" height="14" fill="#222"/>
-  <!-- Lower stem (rows 6-7): left 2 cols -->
-  <rect x="5"  y="47" width="14" height="14" fill="#222"/>
-  <!-- Bottom bar (rows 8-9): full width -->
-  <rect x="5"  y="61" width="49" height="14" fill="#222"/>
-
-  <!-- Letter P — 7 cols × 10 rows, pixel=7, 2-unit strokes, origin (62,5) -->
-  <!-- Top bar (rows 0-1): 6 cols -->
-  <rect x="62" y="5"  width="42" height="14" fill="#222"/>
-  <!-- Bowl left side (rows 2-3): 2 cols -->
-  <rect x="62" y="19" width="14" height="14" fill="#222"/>
-  <!-- Bowl right side (rows 2-3): 2 cols at col 5 -->
-  <rect x="97" y="19" width="14" height="14" fill="#222"/>
-  <!-- Bowl close (rows 4-5): 6 cols -->
-  <rect x="62" y="33" width="42" height="14" fill="#222"/>
-  <!-- Stem (rows 6-9): left 2 cols, 4 rows -->
-  <rect x="62" y="47" width="14" height="28" fill="#222"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 -16 220 220">
+  <!-- The face of the header: app/components/PixelPortrait.vue -->
+  <clipPath id="c"><circle cx="152" cy="94" r="110"/></clipPath><circle cx="152" cy="94" r="110" fill="#6db7cf"/>
+  <path clip-path="url(#c)" shape-rendering="crispEdges" fill="#171b20" fill-rule="evenodd" d="M127 0h28v4h17v5h14v5h8v4h5v4h5v9h5v5h4v4h4v10h5v9h4v40h4v32h-4v9h-4v5h-3v-1h-1v1h-1v4h-4v13h-4v9h-5v5h-5v26h10v5h4v4h12v5h5v5h14v5h13v4h9v4h9v5h5v5h4v4h5v13h4v18h5v25h5v11h-303v-17h3v-19h5v-18h4v-13h4v-4h4v-5h5v-5h12v-4h5v-4h13v-5h14v-5h8v-5h10v-4h9v-5h4v-13h1v-1h-1v-12h-4v-5h-5v-9h-4v-13h-5v-4h-4v-14h-5v-32h4v-16h1v-10h-5v-14h5v-14h4v-9h5v-5h4v-9h9v-4h5v-4h9v-10h13zM123 36v4h-9v5h-9v5h-5v4h-4v27h-4v3h-1v33h1v14h4v14h4v4h9v13h5v-13h9v-5h1v1h1v-1h3v1h4v-14h5v-23h-5v4h-5v5h-13v-5h-5v5h-9v-9h5v-4h18v-5h-23v4h-4v-8h4v-5h9v-5h28v10h4v9h5v35h13v-8h4v13h9v1h5v-1h1v1h4v4h4v8h4v-8h5v-10h4v6h5v-19h4v-49h-4v-14h-5v-13h-4v-10h-9v-4zM159 85h31v5h10v9h-5v-4h-23v4h14v4h1v1h7v4h5v4h-13v5h-18v-5h-5v-4h-9v-9h5zM182 108v4h4v-4zM217 108v4h5v14h3v-18zM78 112v14h4v-14zM217 126v5h-4v9h4v-5h5v-9zM82 131v4h5v-4zM127 157v14h14v-5h-4v-4h26v4h-9v5h5v5h4v-5h5v-5h4v-9zM182 157v5h4v-5zM190 190v4h-4v4h-4v5h-10v4h-9v4h-18v1h1v4h4v5h-13v-5h-10v-5h-9v-4h-9v4h-4v10h4v5h5v4h9v4h14v5h31v-5h18v-4h4v-4h5v-5h4v-14h-4v-17z"/>
 </svg>
