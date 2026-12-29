@@ -13,7 +13,7 @@ export default defineNuxtConfig({
 
   // The deploy workflow passes the repository variable SITE_URL, when it is set.
   site: {
-    url: process.env.SITE_URL || 'https://ericpoirier.github.io',
+    url: process.env.SITE_URL || 'https://ericpoirier.ca',
     name: 'Eric Poirier',
   },
 
