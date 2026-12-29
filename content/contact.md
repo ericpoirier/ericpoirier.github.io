@@ -2,8 +2,6 @@
 title: "Contact."
 date: 2024-01-01
 description: "Get in touch with Eric Poirier."
-draft: false
-type: "page"
 ---
 
 The best way to reach me is through GitHub or LinkedIn.

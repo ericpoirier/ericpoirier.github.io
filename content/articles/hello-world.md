@@ -2,8 +2,8 @@
 title: "Hello, World."
 date: 2026-06-07
 description: "Who I am, what I do, and why I'm building this blog."
+category: Meta
 tags: ["meta"]
-draft: false
 ---
 
 I'm Eric Poirier. I'm the web development team lead at the [Eclipse Foundation](https://eclipse.org), where I work on the public web infrastructure that supports one of the world's largest open source communities. Most of my days are spent thinking about Drupal, developer experience, and — let's be honest — a lot of AI tooling these days.

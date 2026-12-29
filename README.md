@@ -1,67 +1,58 @@
-# ericpoirier.ca
+# Eric Poirier's blog
 
-Personal blog of Eric Poirier — Web Development Team Lead at the Eclipse Foundation. Built with Hugo and the custom `pixel` theme: black and white, monospace typography, brutalist-minimal aesthetic.
+Personal blog of Eric Poirier — Web Development Team Lead at the Eclipse Foundation. Built with [Nuxt](https://nuxt.com), Nuxt Content and [Nuxt Studio](https://nuxt.studio), on the [solstice-nuxt](https://www.npmjs.com/package/@eclipsefdn/solstice-nuxt) base layer.
 
-Live at [ericpoirier.ca](https://ericpoirier.ca), deployed via GitHub Pages.
-
-## Prerequisites
-
-- [Hugo Extended](https://gohugo.io/installation/) v0.147+
-- [Node.js](https://nodejs.org/) v20+ (CI uses the version in `.nvmrc`)
+Live at [ericpoirier.github.io](https://ericpoirier.github.io), deployed via GitHub Pages.
 
 ## Local development
 
+Needs Node.js 22.22.3 or later; `.nvmrc` has the version CI uses.
+
 ```bash
+nvm use
 npm install
 npm run dev
 ```
 
-This compiles the Less stylesheet in watch mode **and** starts `hugo server -D` (drafts included) at [http://localhost:1313](http://localhost:1313).
+The site runs at [http://localhost:3000](http://localhost:3000), drafts included.
 
-> **Note:** the stylesheet at `themes/pixel/static/css/main.css` is build output (gitignored). Running `hugo server` alone on a fresh clone gives you an unstyled site — use `npm run dev`, or run `npm run build:css` once first.
+## Writing
 
-## Writing a new article
-
-```bash
-hugo new articles/my-post-slug.md
-```
-
-Articles live in `content/articles/`. The archetype pre-fills the front matter:
+Posts are Markdown files in `content/articles/`; the file name is the address. Edit them by hand, or in Nuxt Studio, which opens from the button at the bottom left of any page during `npm run dev`. Studio writes to the files on disk, so commit and push as usual to publish.
 
 ```yaml
 title: ""
 date: YYYY-MM-DD
 description: ""
+category: Drupal # or Open source, Web development, AI, Meta
 tags: []
-draft: true
+visibility: editors # a draft; remove this line to publish
 ```
 
-Set `draft: false` when ready to publish. Writing style and SEO guidelines are in [`CLAUDE.md`](CLAUDE.md).
+A draft stays out of the pages, the feeds and the sitemap, but its text is still in this public repository and in the content database the build publishes.
 
-## Build
+Writing style and SEO guidelines are in [`CLAUDE.md`](CLAUDE.md). The home page's texts are in `content/data/home.yml`, the categories in `shared/topics.ts`.
+
+## Build and deployment
 
 ```bash
-npm run build
+npm run build     # static files in .output/public
+npm run preview
 ```
 
-Compiles the CSS, then runs `hugo --minify`. Output goes to `./public/` — never commit it; deployment is handled by CI.
+- Pushing to `main` runs `.github/workflows/deploy.yml`: build, internal link check, deploy to GitHub Pages.
+- Pull requests and other branches run `.github/workflows/check.yml`: the same build and link check, no deploy.
+- The site's address is `https://ericpoirier.github.io` unless the repository variable `SITE_URL` sets another.
 
-## Deployment
+Studio's online editor (`/_studio`) needs a server, which GitHub Pages doesn't have, so the build leaves Studio out.
 
-- Pushing to `main` triggers `.github/workflows/deploy.yml`: build, internal link check, deploy to GitHub Pages. The custom domain is set by `static/CNAME`.
-- Pull requests and non-`main` pushes run `.github/workflows/check.yml`: same build plus a [lychee](https://github.com/lycheeverse/lychee) internal link check, no deploy.
-- Both workflows can be run manually from the Actions tab (`workflow_dispatch`).
+## Code
 
-## Theme notes
-
-The `pixel` theme lives in `themes/pixel/` and is built from scratch — no base theme dependency.
-
-- **Palette**: `#1d1d1d` (near-black) on `#e6e5e2` (off-white), defined as variables at the top of `main.less`. The homepage is light; inner pages render inverted via the `page-inverted` body class.
-- **Typography**: Space Mono from Google Fonts, loaded via `<link>` in `partials/head.html`.
-- **CSS pipeline**: Less. Edit `themes/pixel/assets/less/main.less`; it compiles to `themes/pixel/static/css/main.css` (gitignored).
-- **JavaScript**: a few lines in `themes/pixel/static/js/main.js` (hero cursor blink). Smooth scrolling is pure CSS (`scroll-behavior`).
-- **Images**: the hero pixel-art figure is a WebP in `themes/pixel/assets/images/`; footer social icons are inline SVG.
+- `app/`: the pages, components and styles (`app/assets/css/main.css`).
+- `server/`: the RSS feeds, `/index.xml` and `/articles/index.xml`.
+- `nuxt.config.ts`: what the site changes in the base layer.
+- `public/tags/`, `public/categories/`: redirects from the old Hugo addresses.
 
 ## License
 
-Code and theme are MIT licensed (see [LICENSE](LICENSE)). Article content under `content/` is © Eric Poirier.
+Code is MIT licensed (see [LICENSE](LICENSE)). Article content under `content/` is © Eric Poirier.

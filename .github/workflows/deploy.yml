@@ -31,33 +31,25 @@ jobs:
       - name: Install Node dependencies
         run: npm ci
 
-      - name: Compile Less
-        run: npm run build:css
-
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: '0.147.0'
-          extended: true
-
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Build with Hugo
-        run: hugo --minify
+      - name: Build the site
+        run: npm run build
         env:
-          HUGO_ENVIRONMENT: production
+          # Set this repository variable to change the site's address.
+          SITE_URL: ${{ vars.SITE_URL }}
 
       - name: Check internal links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --offline --root-dir ${{ github.workspace }}/public --no-progress 'public/**/*.html'
+          args: --offline --hidden --root-dir ${{ github.workspace }}/.output/public --no-progress '.output/public/**/*.html'
           fail: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./public
+          path: ./.output/public
 
   deploy:
     environment:
