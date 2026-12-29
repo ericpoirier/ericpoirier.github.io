@@ -40,7 +40,8 @@ A developer audience — people comfortable with the command line, version contr
 
 The agents in `.claude/agents/` check work on this blog. This is a standing request to use them, without being asked:
 
-* **`site-tester`:** after a change to code, configuration, styles or dependencies, before the commit. It can run at the same time as a code review.
+* **`code-reviewer`:** after a change to code, configuration, styles or dependencies is finished, before the commit. It reads the change.
+* **`site-tester`:** for the same changes, at the same time. It builds and runs the site.
 * **`post-editor`:** after a post in `content/articles/` is written or changed, before the commit that publishes it. Drafts can wait until they are ready.
 
 Give them the request and what changed, not a claim that it works. Check what they report, then fix what falls within the approved plan and ask about the rest. For posts, show the suggested edits and let Eric choose. Test again after a fix that changes more than a line or two.
