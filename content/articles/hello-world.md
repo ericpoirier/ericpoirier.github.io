@@ -1,12 +1,12 @@
 ---
 title: "Hello, World."
 date: 2026-06-07
-description: "Who I am, what I do, and why I'm building this blog."
+description: "I'm Eric Poirier, a web development team lead. Here's why I started this blog, and what I plan to write about Drupal, open source, web development and AI."
 category: Meta
 tags: ["meta"]
 ---
 
-I'm Eric Poirier. I'm the web development team lead at the [Eclipse Foundation](https://eclipse.org), where I work on the public web infrastructure that supports one of the world's largest open source communities. Most of my days are spent thinking about Drupal, developer experience, and — let's be honest — a lot of AI tooling these days.
+I'm Eric Poirier. I'm the web development team lead at the [Eclipse Foundation](https://eclipse.org), where I work on the public web infrastructure that supports one of the world's largest open source communities. I spend most of my days thinking about Drupal, developer experience, and — let's be honest — a lot of AI tooling.
 
 ## Why I'm building this
 
@@ -19,7 +19,7 @@ This blog is me finally making that trade-off in the other direction. Not a cont
 I'll write about what I know and what I'm figuring out:
 
 - **Drupal** — real patterns from production, architecture decisions, things I've gotten wrong and fixed
-- **Open source** — what it looks like from the inside of a foundation, the governance, the community dynamics
+- **Open source** — what it looks like to me from inside a foundation: the governance, the community dynamics
 - **Web development** — tools, workflows, and the craft of building things that last
 - **AI** — honest notes on how I'm using it (and where I'm skeptical)
 
