@@ -43,6 +43,10 @@ tags: []
 visibility: editors # a draft; remove this line to publish
 ```
 
+The build stops, and names the file, when a post or page has a missing or unknown value here, or still uses `draft`. Drafts can be incomplete. A page below a draft, such as `notes/one.md` when `notes/index.md` is a draft, must be marked as a draft too.
+
+Put anything that starts with a colon in backticks, such as `:hover`: Nuxt Content reads a bare `:word` as a component and drops it.
+
 A draft stays out of the pages, the feeds and the sitemap, but its text is still in this public repository and in the content database the build publishes.
 
 Writing style and SEO guidelines are in [`CLAUDE.md`](CLAUDE.md). The home page's texts are in `content/data/home.yml`, the categories in `shared/topics.ts`.

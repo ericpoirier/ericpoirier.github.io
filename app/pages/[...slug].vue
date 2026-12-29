@@ -4,7 +4,9 @@ const path = useRoute().path.replace(/\/+$/, '')
 const { data: page } = await useAsyncData(`page:${path}`, () => queryCollection('pages').path(path).first())
 if (!page.value || !isPublished(page.value)) throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 
-usePageHead({ title: page.value.title, description: page.value.description, path: `${path}/` })
+// Its own visibility, or a stricter one of a section above it.
+const access = await usePageVisibility(path, () => page.value?.visibility)
+usePageHead({ title: page.value.title, description: page.value.description, path: `${path}/`, visibility: access.value.visibility })
 </script>
 
 <template>

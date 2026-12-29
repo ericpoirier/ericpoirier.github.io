@@ -84,8 +84,8 @@ export default defineNuxtConfig({
     // author. This site's are in server/routes/.
     ignore: ['middleware/feeds.ts'],
     prerender: {
-      // No page links to these.
-      routes: ['/about/', '/contact/', '/articles/', '/articles/index.xml'],
+      // The home page adds every page and post (app/pages/index.vue).
+      routes: ['/articles/index.xml'],
       // Without its slash the address is a redirect, which would be written to
       // the same file as the page.
       ignore: [/^\/articles$/],
