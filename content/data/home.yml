@@ -1,0 +1,13 @@
+role: Web Development Team Lead
+headline:
+  - Building the web.
+  - Sharing what I learn.
+intro: Notes on web development, open source, and the things that help us build better.
+about:
+  heading: I build for the web at the Eclipse Foundation, and write down what I learn along the way.
+  text: This blog is a place to think out loud about tools, workflows, and making things that last. I hope some of it is useful to you.
+contact:
+  heading: Get in touch
+  github: https://github.com/ericpoirier
+  linkedin: https://www.linkedin.com/in/ericpoir/
+  text: I’m always happy to talk about the web and open source.

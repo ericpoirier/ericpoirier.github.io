@@ -1,0 +1,190 @@
+/* Tailwind and solstice-nuxt's default theme style the blocks used in posts.
+   The site's own design comes after them, outside any layer, so it wins. */
+@import "tailwindcss";
+@import "@eclipsefdn/solstice-nuxt/themes/default/main.css";
+
+@theme {
+  --font-sans: 'Host Grotesk', system-ui, sans-serif;
+}
+
+/* Cool white and blue-black. The contact band stays blue in both modes, so the
+   portrait is always dark on light. */
+:root {
+  color-scheme: light dark;
+  --k: #171b20;
+  --w: #f3f5f9;
+  --g: #c9d0da;
+  --sky: #6db7cf;
+  --bg: light-dark(#f3f5f9, #171b20);
+  --ink: light-dark(#171b20, #f3f5f9);
+  --fill: light-dark(#e3e7ee, #2a3039);
+  --soft: light-dark(#5c6470, #a9b1be);
+  --line: light-dark(#cbd2dc, #3c444f);
+  --panel: light-dark(#fff, #232932);
+  --lift: 0 1px 2px #171b200f, 0 12px 32px #171b201a;
+
+  /* The same colours for solstice-nuxt's blocks. */
+  --solstice-radius: .4rem;
+}
+:root, .light, .dark {
+  --solstice-primary: var(--ink);
+  --solstice-text: var(--ink);
+  --solstice-text-muted: var(--soft);
+  --solstice-text-dimmed: var(--soft);
+  --solstice-text-toned: var(--soft);
+  --solstice-text-highlighted: var(--ink);
+  --solstice-text-inverted: var(--bg);
+  --solstice-bg: var(--bg);
+  --solstice-bg-muted: var(--panel);
+  --solstice-bg-elevated: var(--fill);
+  --solstice-bg-accented: var(--line);
+  --solstice-bg-inverted: var(--ink);
+  --solstice-border: var(--line);
+  --solstice-border-muted: var(--fill);
+  --solstice-border-accented: var(--soft);
+  --solstice-border-inverted: var(--ink);
+}
+.light { color-scheme: light }
+.dark { color-scheme: dark }
+
+/* Base */
+* { min-width: 0 }
+html { scroll-behavior: smooth }
+[hidden] { display: none !important }
+body { background: var(--bg); color: var(--ink); font: 17px/1.55 'Host Grotesk', system-ui, sans-serif; overflow-x: clip }
+h1, h2, h3 { font-family: 'Cormorant Infant', Georgia, serif; font-weight: 700; line-height: 1; letter-spacing: -.02em; text-wrap: balance }
+h2 { font-weight: 600; font-size: clamp(46px, 6.2vw, 84px); line-height: .95; letter-spacing: -.03em }
+h3 { letter-spacing: -.01em; line-height: 1.05 }
+p { text-wrap: pretty }
+a { text-underline-offset: .2em; text-decoration-thickness: 2px }
+button { cursor: pointer }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px }
+main { outline: 0 }
+canvas { display: block; image-rendering: pixelated }
+.in { width: min(1180px, 100% - max(8vw, 36px)); margin-inline: auto }
+.skip { position: absolute; left: -999px }
+.skip:focus { left: 12px; top: 12px; z-index: 9; background: var(--k); color: #fff; padding: 10px 16px }
+
+/* Header */
+.top { display: flex; justify-content: space-between; align-items: center; padding-block: 10px }
+.top nav, .tools { display: flex; gap: clamp(14px, 2.2vw, 28px); font-weight: 600 }
+.tools { gap: 0; margin-right: -11px }
+.top :is(a, button) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px }
+.top a:hover { text-decoration: underline }
+.top button { width: 44px }
+.top svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round }
+.sun, .dark .moon { display: none }
+.dark .sun { display: inline }
+
+/* Hero */
+.hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding-block: clamp(36px, 6vw, 84px) clamp(44px, 6.5vw, 92px) }
+.by { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 0; color: var(--soft) }
+.by b { color: var(--ink); font-weight: 600 }
+.by > * + *::before { content: "·"; margin-inline: 12px; color: var(--soft) }
+.by a:not(.who):hover { text-decoration: underline }
+.who:hover b { text-decoration: underline; text-decoration-thickness: 2px }
+.who { display: inline-flex; align-items: center; gap: 10px }
+.who svg { width: 40px; height: 40px; border-radius: 50%; background: var(--sky) }
+.hero h1 { font-weight: 600; font-size: clamp(47px, 8.4vw, 116px); line-height: .92; letter-spacing: -.03em; margin-top: clamp(18px, 2.4vw, 30px); overflow-wrap: break-word; max-width: 100% }
+.hero h1 span { display: block }
+.hero > p:last-child { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.5; max-width: 30em; margin-top: clamp(20px, 2.4vw, 32px); text-wrap: balance }
+@media (max-width: 600px) {
+  .by { gap: 0 16px }
+  .who { flex-basis: 100%; justify-content: center; margin-bottom: 6px }
+  .by > * + *::before { display: none }
+  .hero h1 { font-size: min(11vw, 60px) }
+  .hero h1.short { font-size: min(16vw, 84px) }
+}
+
+/* Posts: categories and search share one floating bar that stays in reach while the posts scroll. */
+.posts { padding-block: 8px clamp(64px, 8vw, 120px); scroll-margin-top: 12px }
+.posts > h2 { text-align: center }
+.mark { display: block }
+.tool { display: flex; flex-wrap: wrap; gap: 4px; width: fit-content; max-width: 100%; margin: clamp(20px, 2.4vw, 32px) auto 0; padding: 6px; background: var(--panel); border-radius: 30px; box-shadow: var(--lift) }
+.up { flex: none; width: 0; height: 46px; margin-right: -4px; visibility: hidden; border-radius: 50%; overflow: hidden; background: var(--sky); transition: width .22s ease, margin .22s ease, visibility .22s }
+.up svg { display: block; width: 46px; height: 46px; max-width: none }
+@media (max-width: 959px) { .up { display: none } }
+@media (min-width: 960px) {
+  .tool { position: sticky; top: 12px; z-index: 3 }
+  .stuck .up { width: 46px; margin-right: 4px; visibility: visible }
+}
+.pills { display: flex; flex-wrap: wrap; gap: 2px }
+.pills button { min-height: 46px; padding: 0 17px; border-radius: 99px; font-weight: 600 }
+.pills button:hover { background: var(--fill) }
+.pills [aria-pressed=true] { background: var(--ink) !important; color: var(--bg) }
+.tool input { flex: 1 1 190px; height: 46px; padding: 0 20px; border-radius: 99px; background: var(--fill); font-size: 17px }
+.tool input::placeholder { color: var(--soft); opacity: 1 }
+.count { text-align: center; color: var(--soft); margin: 20px auto clamp(28px, 3.4vw, 44px); max-width: 36em }
+.grid:has(> .card, > .none) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: clamp(44px, 5vw, 68px) 32px }
+.card { display: block }
+.card > canvas { width: 100%; height: 200px; border-radius: 14px }
+.card > div { display: flex; flex-direction: column }
+.card small { order: -1; display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: var(--soft); margin-top: 14px }
+.card h3 { font-size: 32px; line-height: 1; margin-top: 10px }
+.card p { margin-top: 10px; color: var(--soft); font-size: 16px; line-height: 1.45 }
+a.card:hover h3 { text-decoration: underline; text-decoration-thickness: 2px }
+
+/* The newest post leads the first page. */
+.lead { grid-column: 1 / -1; text-align: center }
+.lead > canvas { height: clamp(220px, 31vw, 400px); border-radius: 24px }
+.lead h3 { font-weight: 600; font-size: clamp(50px, 7.4vw, 100px); line-height: .92; letter-spacing: -.03em; margin-top: clamp(24px, 3vw, 40px) }
+.lead p { font-size: clamp(17px, 1.5vw, 20px); color: var(--ink); margin-top: 16px }
+.lead small { order: 0; justify-content: center; gap: 0; font-size: 16px }
+.lead small span + span::before { content: "·"; margin-inline: 12px }
+.none { grid-column: 1 / -1; text-align: center; padding: 32px 0; font-size: 19px }
+.pages { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: clamp(48px, 5vw, 72px) }
+.pages button { min-width: 46px; min-height: 46px; padding: 0 16px; border-radius: 99px; background: var(--fill); font-weight: 600 }
+.pages button:hover:enabled, .pages [aria-current] { background: var(--ink); color: var(--bg) }
+.pages :disabled { opacity: .4; cursor: default }
+
+/* About */
+.about { background: var(--k); color: var(--w); padding-block: clamp(72px, 10vw, 150px); text-align: center; border-top: 1px solid #3c444f }
+.about h2 { font-size: clamp(35px, 5vw, 68px); line-height: 1; max-width: 17em; margin-inline: auto }
+.about p { max-width: 36em; margin: clamp(24px, 2.8vw, 38px) auto 0; font-size: clamp(17px, 1.5vw, 20px); color: var(--g); text-wrap: balance }
+.about a { color: var(--w); font-weight: 600; text-decoration-line: underline }
+
+/* Articles and pages */
+.read { padding-bottom: clamp(56px, 7vw, 96px) }
+.body, .share { max-width: 680px; margin-inline: auto }
+.back { text-align: center }
+.chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 99px; background: var(--fill); font-weight: 600 }
+.chip:hover { background: var(--ink); color: var(--bg) }
+.cover { width: 100%; height: clamp(170px, 27vw, 380px); margin-bottom: clamp(36px, 5vw, 64px) }
+.body { font-size: 19px; line-height: 1.65 }
+.body > :is(p, ul, ol, blockquote, pre, table, img) { margin: 0 0 1.1em }
+.body > p:first-child { font-size: clamp(21px, 1.9vw, 25px); line-height: 1.5 }
+.body > h2 { font-size: clamp(36px, 3.6vw, 46px); line-height: 1; margin: 1.4em 0 .5em }
+.body > h3 { font-size: clamp(27px, 2.6vw, 33px); margin: 1.4em 0 .5em }
+.body > :is(p, ul, ol, blockquote, table) a { text-decoration-line: underline }
+.body > ul { list-style: disc; padding-left: 1.2em }
+.body > ol { list-style: decimal; padding-left: 1.4em }
+.body > :is(ul, ol) li { margin-bottom: .5em }
+.body > blockquote { border-left: 3px solid var(--sky); padding-left: 1em; color: var(--soft) }
+.body > table { display: block; overflow-x: auto; font-size: 17px }
+.body > table :is(th, td) { border-bottom: 1px solid var(--line); padding: .5em 1em .5em 0; text-align: left }
+.body code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: .85em }
+.body :not(pre) > code { background: var(--fill); border-radius: 5px; padding: .15em .4em }
+.body pre { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; overflow-x: auto; line-height: 1.55 }
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 32px }
+.share b { margin-right: 6px }
+.rel { margin-top: clamp(72px, 9vw, 128px) }
+.rel h2 { font-size: clamp(40px, 4.8vw, 64px); text-align: center; margin-bottom: clamp(28px, 3.4vw, 44px) }
+
+/* Contact band and footer */
+.end { background: var(--sky); color: var(--k); overflow: hidden }
+.end > .in { display: grid; grid-template-columns: minmax(0, clamp(230px, 36vw, 460px)) minmax(0, 1fr); gap: clamp(28px, 6vw, 88px); align-items: end }
+.full { display: block; margin-bottom: -2px; width: 100%; height: auto; margin-top: clamp(48px, 6vw, 80px) }
+.talk { align-self: center; padding-block: clamp(40px, 5vw, 72px) }
+.talk p { font-size: clamp(19px, 1.8vw, 24px); line-height: 1.5; margin-top: 22px; max-width: 25em }
+.talk a { font-weight: 700; padding-block: 6px; text-decoration-line: underline; text-decoration-thickness: 3px }
+.talk a:hover { background: var(--k); color: var(--w); text-decoration-color: transparent; box-shadow: 0 0 0 5px var(--k); border-radius: 4px }
+@media (max-width: 560px) {
+  .end > .in { grid-template-columns: minmax(0, 1fr); gap: 0 }
+  .talk { order: -1; padding-bottom: 32px }
+  .full { width: 62%; margin-top: 0 }
+}
+footer { background: var(--k); color: #a9b1be; padding-block: 14px }
+footer > .in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 24px }
+footer nav { display: flex; gap: 22px }
+footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--w) }
+footer a:hover { text-decoration: underline }

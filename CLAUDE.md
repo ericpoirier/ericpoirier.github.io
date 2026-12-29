@@ -14,8 +14,9 @@ This is a personal blog covering hands-on experiences, opinions, and practical g
 
 ### Blog Stack
 
-* **Static site generator:** Hugo
-* **CSS:** Less — custom `pixel` theme, source at `themes/pixel/assets/less/main.less`
+* **Framework:** Nuxt 4, prerendered to static files, on the `@eclipsefdn/solstice-nuxt` base layer
+* **Content:** Markdown in `content/`, edited by hand or in Nuxt Studio (local development only)
+* **CSS:** Plain CSS after Tailwind and the solstice-nuxt theme, in `app/assets/css/main.css`
 * **Deployment:** GitHub Pages
 
 ### Language
@@ -116,15 +117,18 @@ Adapt as needed rather than forcing the structure.
 
 * **Titles:** Balanced — clear and human-readable first, keyword-aware second. Avoid clickbait. Aim for 50–60 characters.
 * **Meta descriptions:** 1–2 sentences summarizing what the reader will learn or take away. Target 140–155 characters. Write for humans, but include the core topic keyword naturally.
-* **Hugo front matter fields to populate:**
+* **Front matter fields to populate:**
 
 ```yaml
 title: ""
 date: YYYY-MM-DD
 description: ""
+category: ""
 tags: []
-draft: false
 ```
+
+* **Category:** Exactly one of `Drupal`, `Open source`, `Web development`, `AI` or `Meta` (`shared/topics.ts`). It drives the filters above the posts.
+* **Drafts:** Add `visibility: editors`. The post then shows in local development only.
 
 * **Tags:** Use lowercase, hyphenated slugs (e.g., `drupal`, `ai-tools`, `hugo`, `css`, `web-dev`). Keep the tag list small and reusable — avoid one-off tags.
 

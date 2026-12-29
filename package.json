@@ -1,18 +1,33 @@
 {
-  "name": "ericpoirier-ca",
-  "version": "1.0.0",
+  "name": "ericpoirier-blog",
+  "version": "2.0.0",
   "description": "Eric Poirier's personal blog",
   "private": true,
+  "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.22.3"
   },
   "scripts": {
-    "build:css": "lessc themes/pixel/assets/less/main.less themes/pixel/static/css/main.css",
-    "watch:css": "lessc --watch themes/pixel/assets/less/main.less themes/pixel/static/css/main.css",
-    "dev": "lessc --watch themes/pixel/assets/less/main.less themes/pixel/static/css/main.css & hugo server -D",
-    "build": "npm run build:css && hugo --minify"
+    "dev": "nuxt dev",
+    "build": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@eclipsefdn/solstice-nuxt": "0.5.1",
+    "@iconify-json/fa6-brands": "1.2.6",
+    "@iconify-json/fa6-solid": "1.2.4",
+    "@iconify-json/lucide": "1.2.170",
+    "@nuxt/content": "3.17.1",
+    "@tailwindcss/vite": "4.3.5",
+    "better-sqlite3": "13.2.0",
+    "nuxt": "4.7.1",
+    "nuxt-studio": "1.8.2",
+    "tailwindcss": "4.3.5",
+    "vue": "3.5.48",
+    "vue-router": "5.7.7"
   },
   "devDependencies": {
-    "less": "^4.2.0"
+    "typescript": "5.9.3"
   }
 }
