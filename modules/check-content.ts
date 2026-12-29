@@ -8,6 +8,7 @@ import { TOPIC_NAMES } from '../shared/topics'
 const VISIBILITIES = ['public', 'unlisted', 'editors']
 const POST_FIELDS = ['title', 'date', 'description', 'category']
 const PAGE_FIELDS = ['title']
+const CHECKED_FIELDS = [...POST_FIELDS, 'tags', 'visibility']
 
 type Fields = Record<string, unknown>
 
@@ -27,19 +28,37 @@ function readFields(text: string): Fields | string {
 /** The address of a file: notes/index.md and notes.md are both "notes". */
 const toPath = (file: string) => file.replace(/\.md$/, '').replace(/(^|\/)index$/, '')
 
+/** Whether a date starts with a day that exists, as YYYY-MM-DD. A time may follow. */
+function isDate(value: unknown) {
+  const [day] = /^[1-9]\d{3}-\d{2}-\d{2}(?=$|[T ](?!24))/.exec(String(value)) ?? []
+  if (!day || Number.isNaN(Date.parse(String(value)))) return false
+  // JavaScript reads February 30 as March 2.
+  return new Date(day).toISOString().startsWith(day)
+}
+
+const isBlank = (value: unknown) => value == null || (typeof value === 'string' && !value.trim())
+
 function findProblems(file: string, fields: Fields, drafts: string[]): string[] {
   const problems: string[] = []
   const { visibility, category, date, tags } = fields
-  if ('draft' in fields) problems.push('uses `draft`, which does nothing here: use `visibility: editors` for a draft, or remove the line')
-  if (visibility != null && !VISIBILITIES.includes(String(visibility))) problems.push(`has the visibility "${visibility}": use ${VISIBILITIES.join(', ')}`)
-  if (category != null && !(TOPIC_NAMES as string[]).includes(String(category))) problems.push(`has the category "${category}": use ${TOPIC_NAMES.join(', ')}`)
-  if (date != null && Number.isNaN(Date.parse(String(date)))) problems.push(`has the date "${date}": use YYYY-MM-DD`)
+  for (const [name, value] of Object.entries(fields)) {
+    const known = CHECKED_FIELDS.find(field => field === name.toLowerCase())
+    if (known && known !== name) problems.push(`has \`${name}\`: write it as \`${known}\``)
+    else if (!known && (/^vis/i.test(name) || String(value).trim().toLowerCase() === 'editors')) problems.push(`has \`${name}: ${value}\`: a draft needs \`visibility: editors\``)
+  }
+  for (const name of ['title', 'description']) {
+    if (fields[name] != null && typeof fields[name] !== 'string') problems.push(`has a ${name} that isn't text: put it in quotes`)
+  }
+  if (Object.keys(fields).some(name => name.toLowerCase() === 'draft')) problems.push('uses `draft`, which does nothing here: use `visibility: editors` for a draft, or remove the line')
+  if (visibility != null && !VISIBILITIES.includes(visibility as string)) problems.push(`has the visibility ${JSON.stringify(visibility)}: use ${VISIBILITIES.join(', ')}`)
+  if (category != null && !(TOPIC_NAMES as unknown[]).includes(category)) problems.push(`has the category ${JSON.stringify(category)}: use ${TOPIC_NAMES.join(', ')}`)
+  if (date != null && !isDate(date)) problems.push(`has the date ${JSON.stringify(date)}: use a real day, as YYYY-MM-DD`)
   if (tags != null && !(Array.isArray(tags) && tags.every(tag => typeof tag === 'string'))) problems.push('has `tags` that aren\'t a list of words: use [one, two], with quotes around a number')
 
   // A draft can be incomplete.
   if (visibility !== 'editors') {
     const isPost = /^articles\/(?!index\.md$)[^/]+$/.test(file)
-    const missing = (isPost ? POST_FIELDS : PAGE_FIELDS).filter(name => fields[name] == null || fields[name] === '')
+    const missing = (isPost ? POST_FIELDS : PAGE_FIELDS).filter(name => isBlank(fields[name]))
     if (missing.length) problems.push(`is missing ${missing.join(', ')}`)
     // The home page ("") isn't a section.
     const section = drafts.find(path => path && toPath(file).startsWith(`${path}/`))
