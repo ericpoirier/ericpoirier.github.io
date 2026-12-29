@@ -2,7 +2,7 @@
 
 Personal blog of Eric Poirier — Web Development Team Lead at the Eclipse Foundation. Built with [Nuxt](https://nuxt.com), Nuxt Content and [Nuxt Studio](https://nuxt.studio), on the [solstice-nuxt](https://www.npmjs.com/package/@eclipsefdn/solstice-nuxt) base layer.
 
-Live at [ericpoirier.github.io](https://ericpoirier.github.io), deployed via GitHub Pages.
+Live at [ericpoirier.ca](https://ericpoirier.ca), deployed via GitHub Pages.
 
 ## Local development
 
@@ -42,7 +42,7 @@ npm run preview
 
 - Pushing to `main` runs `.github/workflows/deploy.yml`: build, internal link check, deploy to GitHub Pages.
 - Pull requests and other branches run `.github/workflows/check.yml`: the same build and link check, no deploy.
-- The site's address is `https://ericpoirier.github.io` unless the repository variable `SITE_URL` sets another.
+- The site's address is `https://ericpoirier.ca` unless the repository variable `SITE_URL` sets another.
 
 Studio's online editor (`/_studio`) needs a server, which GitHub Pages doesn't have, so the build leaves Studio out.
 
