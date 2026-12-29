@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt generate",
-    "preview": "nuxt preview",
+    "preview": "python3 -m http.server 4000 --bind 127.0.0.1 --directory .output/public",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
