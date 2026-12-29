@@ -4,13 +4,27 @@ Personal blog of Eric Poirier — Web Development Team Lead at the Eclipse Found
 
 Live at [ericpoirier.ca](https://ericpoirier.ca), deployed via GitHub Pages.
 
+## Commands
+
+| Command | What it does |
+|---|---|
+| `nvm use` | Switches to the Node.js version in `.nvmrc` |
+| `npm ci` | Installs the exact dependencies; run it after pulling changes to `package-lock.json` |
+| `npm run dev` | Starts the site and Nuxt Studio at http://localhost:3000, drafts included |
+| `npm run build` | Builds the static site into `.output/public`, as GitHub does |
+| `npm run preview` | Serves the last build at http://localhost:4000 (needs Python 3) |
+| `npx nuxt cleanup` | Deletes Nuxt's generated files and caches |
+| `grep -l "visibility: editors" content/articles/*.md` | Lists the drafts |
+
+To start a post, copy the front matter under [Writing](#writing) into a new file in `content/articles/`, or create it in Studio.
+
 ## Local development
 
 Needs Node.js 22.22.3 or later; `.nvmrc` has the version CI uses.
 
 ```bash
 nvm use
-npm install
+npm ci
 npm run dev
 ```
 
@@ -37,7 +51,7 @@ Writing style and SEO guidelines are in [`CLAUDE.md`](CLAUDE.md). The home page'
 
 ```bash
 npm run build     # static files in .output/public
-npm run preview
+npm run preview   # serves them at http://localhost:4000
 ```
 
 - Pushing to `main` runs `.github/workflows/deploy.yml`: build, internal link check, deploy to GitHub Pages.
