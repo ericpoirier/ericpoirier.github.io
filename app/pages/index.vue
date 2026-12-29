@@ -4,6 +4,16 @@ const { data: home } = await useAsyncData('home', () => queryCollection('home').
 if (!page.value || !home.value) throw createError({ statusCode: 500, statusMessage: 'Missing content/index.md or content/data/home.yml', fatal: true })
 
 usePageHead({ title: page.value.title, description: page.value.description, path: '/' })
+
+// The build finds pages by their links, and nothing may link to an unlisted
+// post, an older post or a new page: name every published one here.
+if (import.meta.prerender) {
+  const [pages, posts] = await Promise.all([
+    queryCollection('pages').select('path', 'visibility').all(),
+    queryCollection('blog').select('path', 'visibility').all(),
+  ])
+  prerenderRoutes([...pages, ...posts].filter(isPublished).map(({ path }) => path === '/' ? path : `${path}/`))
+}
 </script>
 
 <template>

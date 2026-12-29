@@ -6,7 +6,7 @@ const path = `/articles/${route.params.slug}`
 const { data: post } = await useAsyncData(`page:${path}`, () => queryCollection('blog').path(path).first())
 if (!post.value || !isPublished(post.value)) throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 
-usePageHead({ title: post.value.title, description: post.value.description, path: `${path}/`, type: 'article' })
+usePageHead({ title: post.value.title, description: post.value.description, path: `${path}/`, type: 'article', visibility: post.value.visibility })
 useSeoMeta({ articlePublishedTime: new Date(post.value.date).toISOString() })
 
 const posts = await usePosts()

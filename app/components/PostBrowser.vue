@@ -10,6 +10,27 @@ const route = useRoute()
 const topic = ref<Topic | 'All'>('All')
 const search = ref('')
 const page = ref(1)
+
+// The view is in the address (/?topic=Drupal&q=twig&page=2), so it can be
+// shared and Back returns to it.
+function readAddress() {
+  const { topic: name, q, page: number } = route.query
+  topic.value = topics.value.find(known => known === name) ?? 'All'
+  search.value = typeof q === 'string' ? q : ''
+  page.value = Math.min(Math.max(1, Math.trunc(Number(number)) || 1), pages.value)
+}
+function writeAddress() {
+  const url = new URL(location.href)
+  const view = { topic: topic.value === 'All' ? '' : topic.value, q: search.value.trim(), page: page.value > 1 ? String(page.value) : '' }
+  for (const [name, value] of Object.entries(view)) {
+    if (value) url.searchParams.set(name, value)
+    else url.searchParams.delete(name)
+  }
+  // Not router.replace(), which scrolls the page when the address has a hash.
+  // `current` is the address Vue Router keeps for this entry of the history.
+  const current = url.pathname + url.search + url.hash
+  history.replaceState({ ...history.state, current }, '', current)
+}
 const topics = computed(() => ['All', ...TOPIC_NAMES.filter(name => posts.value.some(post => post.category === name))] as const)
 
 const hits = computed(() => {
@@ -25,13 +46,31 @@ const count = computed(() => {
   if (topic.value !== 'All') return `${total} ${TOPICS[topic.value]}`
   return hits.value.length > 1 ? `${total} Newest first.` : total
 })
-watch([topic, search], () => page.value = 1)
+
+function filterBy(name: Topic | 'All') {
+  topic.value = name
+  page.value = 1
+  writeAddress()
+}
+function searchFor(event: Event) {
+  search.value = (event.target as HTMLInputElement).value
+  page.value = 1
+  writeAddress()
+}
 
 const section = useTemplateRef('section')
 function goTo(number: number) {
   page.value = number
+  writeAddress()
   section.value?.scrollIntoView()
 }
+
+// The prerendered page has no query: read it once the page is hydrated. Coming
+// from another page, read it now, so the list has its height to scroll back to.
+if (import.meta.client && !useNuxtApp().isHydrating) readAddress()
+else onMounted(readAddress)
+// A link to this page, such as Posts in the header, or Back within it.
+watch(() => route.fullPath, readAddress)
 
 // The face joins the bar once the bar sticks to the top of the window.
 const mark = useTemplateRef('mark')
@@ -43,9 +82,6 @@ const stick = () => {
 const toTop = () => scrollTo({ top: 0 })
 
 onMounted(() => {
-  // A post links to the posts of its category: /?topic=Drupal#posts
-  const wanted = topics.value.find(name => name === route.query.topic)
-  if (wanted) topic.value = wanted
   addEventListener('scroll', stick, { passive: true })
   addEventListener('resize', stick)
   stick()
@@ -63,9 +99,9 @@ onBeforeUnmount(() => {
     <div ref="bar" class="tool" :class="{ stuck }">
       <a class="up" href="#top" aria-label="Back to top" title="Back to top" @click.prevent="toTop"><PixelPortrait /></a>
       <div class="pills" role="group" aria-label="Categories">
-        <button v-for="name in topics" :key="name" type="button" :aria-pressed="name === topic" @click="topic = name">{{ name }}</button>
+        <button v-for="name in topics" :key="name" type="button" :aria-pressed="name === topic" @click="filterBy(name)">{{ name }}</button>
       </div>
-      <input id="q" v-model="search" type="search" placeholder="Search posts" aria-label="Search posts">
+      <input id="q" :value="search" type="search" placeholder="Search posts" aria-label="Search posts" @input="searchFor">
     </div>
     <p class="count" aria-live="polite">{{ count }}</p>
     <div class="grid">

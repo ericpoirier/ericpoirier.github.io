@@ -1,5 +1,5 @@
-/** The title, description, canonical address and social media card of a page. */
-export function usePageHead(page: { title: string, description: string, path: string, type?: 'article' }) {
+/** The title, description, canonical address and social media card of a page. Search engines skip an unlisted one. */
+export function usePageHead(page: { title: string, description: string, path: string, type?: 'article', visibility?: string }) {
   const { url, name } = useSiteConfig()
   const title = page.path === '/' ? name : `${page.title} · ${name}`
   const address = `${url}${page.path}`
@@ -12,6 +12,7 @@ export function usePageHead(page: { title: string, description: string, path: st
   })
   useSeoMeta({
     description: page.description,
+    robots: (page.visibility ?? 'public') === 'public' ? undefined : 'noindex',
     author: name,
     ogTitle: page.path === '/' ? name : page.title,
     ogDescription: page.description,

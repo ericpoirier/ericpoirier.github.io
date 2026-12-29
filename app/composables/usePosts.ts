@@ -20,12 +20,11 @@ export const readingTime = (body: unknown) => Math.max(1, Math.round(words((body
 
 export const formatDate = (date: string) => new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
 
-/** A post marked `visibility: editors` is a draft: it shows in development only. */
-export const isPublished = (post: { visibility?: string }) => import.meta.dev || post.visibility !== 'editors'
+/** A page or post marked `visibility: editors` is a draft: it shows in development only. */
+export const isPublished = (page: { visibility?: string }) => import.meta.dev || !page.visibility || ['public', 'unlisted'].includes(page.visibility)
 
 /** The listed posts, newest first. */
 export async function usePosts() {
-  const nuxtApp = useNuxtApp()
   const { data } = await useAsyncData('posts', async () => {
     const posts = await queryCollection('blog').order('date', 'DESC').all()
     return posts
@@ -34,8 +33,5 @@ export async function usePosts() {
         path: `${path}/`, title, description, date: String(date), category, minutes: readingTime(body),
       }))
   })
-  const posts = computed(() => data.value ?? [])
-  // Only the first page of posts is in the HTML for the build to find.
-  if (import.meta.server) nuxtApp.runWithContext(() => prerenderRoutes(posts.value.map(post => post.path)))
-  return posts
+  return computed(() => data.value ?? [])
 }
