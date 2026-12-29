@@ -38,19 +38,28 @@ function isDate(value: unknown) {
 
 const isBlank = (value: unknown) => value == null || (typeof value === 'string' && !value.trim())
 
+/** Whether a field that isn't `visibility` was meant to mark a draft, or misspells it. */
+function looksLikeDraft(name: string, value: unknown) {
+  const text = String(value).trim().toLowerCase()
+  return /^(vis.*|drafts?)$/i.test(name)
+    || (text === 'draft' && /^(status|state|stage)$/i.test(name))
+    || (text === 'editors' && !/^(author|keywords)$/i.test(name))
+    || (/^publish(ed)?$/i.test(name) && ['false', 'no', 'off'].includes(text))
+}
+
 function findProblems(file: string, fields: Fields, drafts: string[]): string[] {
   const problems: string[] = []
   const { visibility, category, date, tags } = fields
   for (const [name, value] of Object.entries(fields)) {
     const known = CHECKED_FIELDS.find(field => field === name.toLowerCase())
     if (known && known !== name) problems.push(`has \`${name}\`: write it as \`${known}\``)
-    else if (!known && (/^vis/i.test(name) || String(value).trim().toLowerCase() === 'editors')) problems.push(`has \`${name}: ${value}\`: a draft needs \`visibility: editors\``)
+    else if (!known && looksLikeDraft(name, value)) problems.push(`has \`${name}: ${value}\`, which does nothing here: use \`visibility: editors\` for a draft, or remove the line`)
   }
   for (const name of ['title', 'description']) {
     if (fields[name] != null && typeof fields[name] !== 'string') problems.push(`has a ${name} that isn't text: put it in quotes`)
   }
-  if (Object.keys(fields).some(name => name.toLowerCase() === 'draft')) problems.push('uses `draft`, which does nothing here: use `visibility: editors` for a draft, or remove the line')
-  if (visibility != null && !VISIBILITIES.includes(visibility as string)) problems.push(`has the visibility ${JSON.stringify(visibility)}: use ${VISIBILITIES.join(', ')}`)
+  if ('visibility' in fields && isBlank(visibility)) problems.push('has an empty `visibility`, which would publish it: use `visibility: editors` for a draft, or remove the line')
+  else if (visibility != null && !VISIBILITIES.includes(visibility as string)) problems.push(`has the visibility ${JSON.stringify(visibility)}: use ${VISIBILITIES.join(', ')}`)
   if (category != null && !(TOPIC_NAMES as unknown[]).includes(category)) problems.push(`has the category ${JSON.stringify(category)}: use ${TOPIC_NAMES.join(', ')}`)
   if (date != null && !isDate(date)) problems.push(`has the date ${JSON.stringify(date)}: use a real day, as YYYY-MM-DD`)
   if (tags != null && !(Array.isArray(tags) && tags.every(tag => typeof tag === 'string'))) problems.push('has `tags` that aren\'t a list of words: use [one, two], with quotes around a number')

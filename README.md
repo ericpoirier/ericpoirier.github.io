@@ -43,7 +43,7 @@ tags: []
 visibility: editors # a draft; remove this line to publish
 ```
 
-The build stops, and names the file, when a post or page has a missing or unknown value here, or still uses `draft`. Drafts can be incomplete. A page below a draft, such as `notes/one.md` when `notes/index.md` is a draft, must be marked as a draft too.
+The build stops, and names the file, when a post or page has a missing or unknown value here, or has `draft`, `status: draft`, `published: false` or an empty `visibility`. Drafts can be incomplete. A page below a draft, such as `notes/one.md` when `notes/index.md` is a draft, must be marked as a draft too.
 
 Put anything that starts with a colon in backticks, such as `:hover`: Nuxt Content reads a bare `:word` as a component and drops it.
 
