@@ -6,7 +6,7 @@
 **Role:** Web Development Team Lead at the Eclipse Foundation
 **Blog name:** Eric Poirier
 
-This is a personal blog covering hands-on experiences, opinions, and practical guides around web development, Drupal, AI experimentation, and developer tooling.
+This is Eric's personal blog: notes on what Eric builds and learns while leading a web development team. The team is the setting, but the experiences and opinions are Eric's own. It covers AI in daily work, Nuxt, migrating old stacks, open source, Drupal, and developer tooling.
 
 ---
 
@@ -25,10 +25,12 @@ All content is written in English only.
 
 ### Primary Topics
 
-* **Drupal** — theming, architecture, contrib modules, site building
 * **AI experiments** — real-world usage, tools, prompts, reflections
+* **Nuxt** — building sites, layers, content, static hosting
+* **Stack migrations** — moving off old stacks: the choices, the tradeoffs, the results
 * **Web development** — HTML, CSS, JavaScript, performance, accessibility
 * **Developer tooling** — CLI tools, build systems, editors, productivity
+* **Drupal** — theming, architecture, contrib modules, site building (one topic among several, not the blog's focus)
 
 ### Assumed Reader
 
