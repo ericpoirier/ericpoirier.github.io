@@ -1,8 +1,8 @@
 role: Web Development Team Lead
 headline:
-  - Building the web.
-  - Sharing what I learn.
-intro: Notes on web development, open source, and the things that help us build better.
+  - Notes on what I build,
+  - and what I learn.
+intro: I lead a web team and work across the front end, the back end, and everything in between, lately with a lot of AI. This is where I write it all down.
 about:
   heading: I build for the web at the Eclipse Foundation, and write down what I learn along the way.
   text: This blog is a place to think out loud about tools, workflows, and making things that last. I hope some of it is useful to you.

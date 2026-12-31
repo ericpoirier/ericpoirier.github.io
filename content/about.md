@@ -1,7 +1,7 @@
 ---
 title: "About."
 date: 2024-01-01
-description: "Eric Poirier — Web Development Team Lead at the Eclipse Foundation."
+description: "I lead a web development team in Gatineau, Québec. These are my personal notes on what I work on and what I learn."
 ---
 
 I'm Eric Poirier, from Gatineau, Québec, Canada. I've been with the [Eclipse Foundation](https://eclipse.org) for 11 years — this March marked the anniversary — and I recently stepped into the role of Web Development Team Lead.

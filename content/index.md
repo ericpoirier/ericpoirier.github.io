@@ -1,4 +1,4 @@
 ---
 title: Eric Poirier
-description: Web Development Team Lead at the Eclipse Foundation. Writing about Drupal, open source, and AI.
+description: Personal notes from Eric Poirier, a web development team lead, on working with AI, building with Nuxt, open source, and migrating old stacks.
 ---
